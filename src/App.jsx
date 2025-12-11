@@ -29,13 +29,32 @@ function App() {
     } else {
       setWinner("Berabere");
     }
-  });
+  }, []);
 
   const mixDice = () => {
-    const newDice1 = Math.floor(Math.random() * dice.length);
-    const newDice2 = Math.floor(Math.random() * dice.length);
 
-    setDices({ player1: newDice1, player2: newDice2 });
+    let interval = setInterval(() => {
+      const newDice1 = Math.floor(Math.random() * dice.length);
+      const newDice2 = Math.floor(Math.random() * dice.length);
+      setDices({ player1: newDice1, player2: newDice2 });
+    }, 100);
+
+    setTimeout(() => {
+      clearInterval(interval)
+
+      const final1 = Math.floor(Math.random() * dice.length);
+      const final2 = Math.floor(Math.random() * dice.length);
+
+      setDices({ player1: final1, player2: final2 });
+
+      if (final1 > final2) {
+        setWinner(players.player1);
+      } else if (final2 > final1) {
+        setWinner(players.player2);
+      } else {
+        setWinner("Berabere");
+      }
+    }, 3000)
   }
 
   return (
